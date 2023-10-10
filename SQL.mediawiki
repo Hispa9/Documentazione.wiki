@@ -22,7 +22,7 @@ Il file di controllo è un file di testo che contiene istruzioni DDL (Data Defin
 
 Esempio di un file di controllo :
 
-![My Image](../images/sqlloader.png)
+![sqlloader.png](../images/sqlloader.png)
 
 LOAD DATA : inizio di un nuovo caricamento di dati;
 INFILE : specifica il nome di un file di dati contenente i dati che si desidera caricare. Solitamente il file si indica tra apici singoli, ma nel caso in cui si metta un path si usano le virgolette (“”).
