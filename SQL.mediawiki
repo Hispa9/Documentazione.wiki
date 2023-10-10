@@ -1,4 +1,3 @@
-SQL LOADER
 Sql Loader è un Tool di Oracle che permette di importare un intero csv su una tabella, con la possibilità di specificare anche delle where condition.
 
 1.	Installare Sql Loader
@@ -11,6 +10,7 @@ Creare su C: una cartella “oracle” dove mettere dentro, una cartella che con
 Copiare il path, che più o meno dovrà essere questo “C:\oracle\instantclient_19_20” e inserirlo tra le variabili d’ambiente in PATH.
 Siamo così pronti per utilizzare il comando sqlldr sul prompt.
 
+
 2.	Scrivere il Control file
 
 Il file di controllo è un file di testo che contiene istruzioni DDL (Data Definition Language) usate per controllare i seguenti aspetti di una sessione SQL Loader:			 
@@ -19,7 +19,11 @@ Il file di controllo è un file di testo che contiene istruzioni DDL (Data Defin
 - Come verrà configurato SQL Loader (gestione della memoria, rifiuto dei record, gestione del caricamento interrotto e così via) durante il caricamento dei dati
 - Come SQL Loader manipolerà i dati caricati
 
-Esempio di un file di controllo qui a destra :
+
+Esempio di un file di controllo :
+
+![My Image](../images/sqlloader.png)
+
 LOAD DATA : inizio di un nuovo caricamento di dati;
 INFILE : specifica il nome di un file di dati contenente i dati che si desidera caricare. Solitamente il file si indica tra apici singoli, ma nel caso in cui si metta un path si usano le virgolette (“”).
 La cosa particolare, in questo caso, è L’asterisco (*) prima del .csv.
@@ -33,6 +37,7 @@ WHEN : clausola che specifica una o più condizioni. Uno dei problemi di questo 
 FIELDS TERMINATED BY ‘;’ : indica come sono separati i campi all’interno del csv.
 TRAILING NULLCOLS : 
 
+
 3.	Lanciare i comandi
 
 Posizioniamo la cartella con gli script su Desktop, copiamo path cartella e entriamoci dal Prompt dei comandi -> cd "path".
@@ -43,5 +48,6 @@ sqlldr user/password@\"\(DESCRIPTION=\(ADDRESS=\(PROTOCOL=TCP\)\(Host=10.XXX.XXX
 	- Results.log -> File sulla quale avremo i log
 	- 10000 -> Max righe che usciranno come risultato
 
-Nella sintassi DDL, utilizziamo il carattere di escape "\" quando è necessario usare dei caratteri speciali. Se ad esempio, come nel caso del comando sqlldr appena scritto, ho la necessità di utilizzare le parentesi tonde “()”, bisogna far precedere la parentesi da un escape che indicherà che la parentesi tonda deve essere presa alla lettera.
 
+Nella sintassi DDL, utilizziamo il carattere di escape "\" quando è necessario usare dei caratteri speciali. 
+Se ad esempio, come nel caso del comando sqlldr appena scritto, ho la necessità di utilizzare le parentesi tonde “()”, bisogna far precedere la parentesi da un escape che indicherà che la parentesi tonda deve essere presa alla lettera.
